@@ -61,3 +61,5 @@ jobs:
             ZYX-BR-arm64.sha256
             LICENSE
           if-no-files-found: error
+
+# Build manual do APK ZYX BR (workflow_dispatch)
