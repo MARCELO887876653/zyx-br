@@ -129,9 +129,9 @@ export function NeedleStep({ onDone, scale }: { onDone: () => void; scale: numbe
     <View style={{ flex: 1 }} onLayout={(e: LayoutChangeEvent) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       <Animated.View style={[StyleSheet.absoluteFill, { transformOrigin: `${platCx}px ${platCy}px` }, worldStyle]}>
         <Headline size={52 * scale} style={{ marginTop: 4 }}>
-          {'Drop the\nneedle'}
+          {'Solte a\nagulha'}
         </Headline>
-        <Text style={styles.sub}>Swipe the record up to start.</Text>
+        <Text style={styles.sub}>Deslize o disco para cima para começar.</Text>
 
         {box && (
           <>
@@ -165,13 +165,13 @@ export function NeedleStep({ onDone, scale }: { onDone: () => void; scale: numbe
               <View style={[StyleSheet.absoluteFill, { left: 5, top: 5, right: -5, bottom: -5, borderRadius: 14, backgroundColor: OB.ink }]} />
               <View style={styles.sleeveFace}>
                 <Text allowFontScaling={false} style={styles.sleeveText}>
-                  {'Your\nfirst\nrecord'}
+                  {'Seu\nprimeiro\ndisco'}
                 </Text>
               </View>
             </Animated.View>
             {!touched && (
               <View pointerEvents="none" style={[styles.hint, { left: W / 2 + SLEEVE / 2 + 8, bottom: SLEEVE / 2 - 18 }]}>
-                <Text style={styles.hintText}>↑ Swipe</Text>
+                <Text style={styles.hintText}>↑ Deslize</Text>
               </View>
             )}
             {/* touch area: the whole sleeve plus the record above it */}
@@ -179,7 +179,7 @@ export function NeedleStep({ onDone, scale }: { onDone: () => void; scale: numbe
               <View
                 accessible
                 accessibilityRole="button"
-                accessibilityLabel="Put the record on the turntable"
+                accessibilityLabel="Colocar o disco na vitrola"
                 onAccessibilityTap={() => fly(0)}
                 style={{ position: 'absolute', left: W / 2 - 90, bottom: 0, width: 180, height: SLEEVE + 70 }}
               />

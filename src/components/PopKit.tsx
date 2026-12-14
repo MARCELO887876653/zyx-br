@@ -349,7 +349,7 @@ export function FloatPopup({
         <Animated.View style={[StyleSheet.absoluteFill, dimStyle]}>
           {Platform.OS === 'ios' && <BlurView intensity={30} tint={dark ? 'dark' : 'light'} style={StyleSheet.absoluteFill} />}
           <View style={[StyleSheet.absoluteFill, { backgroundColor: Platform.OS === 'ios' ? 'rgba(10,8,24,0.42)' : 'rgba(10,8,24,0.62)' }]} />
-          <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityLabel="close" />
+          <Pressable style={StyleSheet.absoluteFill} onPress={close} accessibilityLabel="Fechar" />
         </Animated.View>
         <KeyboardAvoidingView
           behavior={Platform.OS === 'ios' && keyboard ? 'padding' : undefined}
@@ -380,7 +380,7 @@ export function PopupHeader({ title, onClose, right }: { title: string; onClose:
         {title}
       </Text>
       {right}
-      <PopButton square height={36} onPress={onClose} accessibilityLabel="close" icon={<CloseIcon />} />
+      <PopButton square height={36} onPress={onClose} accessibilityLabel="Fechar" icon={<CloseIcon />} />
     </View>
   );
 }

@@ -14,6 +14,7 @@ import { useRotateEnter } from '../components/rotateEnter';
 import { useTheme } from '../theme/ThemeProvider';
 import { useContentInsets } from '../components/FloatingDock';
 import { LANGUAGES, useT } from '../i18n';
+import { ORIGINAL_LICENSE } from '../data/originalLicense';
 import { useNav } from '../nav/Nav';
 import { signOut, useSession } from '../data/auth';
 import { setCrossfade, useCrossfade } from '../player/crossfade';
@@ -242,11 +243,12 @@ export function SettingsScreen({ asPage = false }: { asPage?: boolean }) {
           by itself (Sentry), so these two rows are not offered there */}
       {IS_LAB && <Row first left={<IconTile name="document-text" />} title={t('settings.log')} hint={t('settings.logHint')} onPress={() => push({ type: 'log' })} right={<Chevron />} />}
       {/* Audio mode's log: shares the 8D / speed engine log */}
-      {IS_LAB && <Row left={<IconTile name="pulse" />} title={t('am.logTitle')} onPress={() => Share.share({ message: fxLogText() || '(empty)' }).catch(() => {})} right={<Ionicons name="share-outline" size={18} color={textSecondary} />} />}
+      {IS_LAB && <Row left={<IconTile name="pulse" />} title={t('am.logTitle')} onPress={() => Share.share({ message: fxLogText() || '(vazio)' }).catch(() => {})} right={<Ionicons name="share-outline" size={18} color={textSecondary} />} />}
       {/* Only the admin account sees this (the server also refuses everyone else) */}
-      {isAdmin && <Row first={!IS_LAB} left={<IconTile name="shield-checkmark" />} title="Admin" hint="Devices, health, logs" onPress={() => push({ type: 'admin' })} right={<Chevron />} />}
+      {isAdmin && <Row first={!IS_LAB} left={<IconTile name="shield-checkmark" />} title="Administração" hint="Dispositivos, integridade e registros" onPress={() => push({ type: 'admin' })} right={<Chevron />} />}
       {/* Tap to share / copy it (handy when reporting a bug) */}
       <Row first={!IS_LAB && !isAdmin} left={<IconTile name="information-circle" />} title={t('settings.version')} hint={versionText || '…'} onPress={() => versionText && Share.share({ message: `ZYX ${versionText}` }).catch(() => {})} />
+      <Row left={<IconTile name="document-text" />} title="Licença MIT" hint="Código original: © 2026 Henry Wizzrd" onPress={() => Share.share({ message: ORIGINAL_LICENSE }).catch(() => {})} />
     </Group>
   );
 

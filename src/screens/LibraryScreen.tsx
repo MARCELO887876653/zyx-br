@@ -582,7 +582,7 @@ export function LibraryScreen() {
               </View>
               {query.length > 0 && (
                 <View style={{ position: 'absolute', right: 8, top: 0, bottom: 0, justifyContent: 'center' }}>
-                  <PopButton square height={32} accessibilityLabel="clear" onPress={() => setQuery('')} icon={<Ionicons name="close" size={18} color={text} />} />
+                  <PopButton square height={32} accessibilityLabel="Limpar" onPress={() => setQuery('')} icon={<Ionicons name="close" size={18} color={text} />} />
                 </View>
               )}
             </View>
@@ -597,7 +597,7 @@ export function LibraryScreen() {
               icon={<Ionicons name={onlyDl ? 'arrow-down-circle' : 'arrow-down-circle-outline'} size={23} color={onlyDl && popMode.on ? '#111111' : text} />}
             />
             <PopButton height={48} square onPress={cycleView} accessibilityLabel={viewLabel} icon={viewIcon(text)} />
-            <PopButton height={48} square onPress={cycleLayout} accessibilityLabel="layout" icon={<Ionicons name={LAYOUT_ICON[layout]} size={21} color={text} />} />
+            <PopButton height={48} square onPress={cycleLayout} accessibilityLabel="Layout" icon={<Ionicons name={LAYOUT_ICON[layout]} size={21} color={text} />} />
               </>
             ) : (
               <>
@@ -616,7 +616,7 @@ export function LibraryScreen() {
                     style={{ flex: 1, color: text, fontSize: 15, paddingVertical: 0 }}
                   />
                   {query.length > 0 && (
-                    <Tap kind="button" radius={12} onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="clear">
+                    <Tap kind="button" radius={12} onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Limpar">
                       <Ionicons name="close-circle" size={18} color={textSecondary} />
                     </Tap>
                   )}
@@ -629,7 +629,7 @@ export function LibraryScreen() {
                   <FrostFill radius={22} />
                   {viewIcon(text)}
                 </Tap>
-                <Tap kind="button" radius={22} onPress={cycleLayout} accessibilityLabel="layout" style={styles.iconBtn}>
+                <Tap kind="button" radius={22} onPress={cycleLayout} accessibilityLabel="Layout" style={styles.iconBtn}>
                   <FrostFill radius={22} />
                   <Ionicons name={LAYOUT_ICON[layout]} size={22} color={text} />
                 </Tap>

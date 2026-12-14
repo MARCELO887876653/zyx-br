@@ -304,6 +304,9 @@ function LibrarySheet({ visible, forPlace, onClose, onAdd }: { visible: boolean;
           {inside ? (
             <FlatList
               data={tracks}
+              initialNumToRender={12}
+              maxToRenderPerBatch={8}
+              windowSize={7}
               extraData={collection}
               keyExtractor={(x, i) => `${x.id}:${i}`}
               contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 16 }}
@@ -328,6 +331,9 @@ function LibrarySheet({ visible, forPlace, onClose, onAdd }: { visible: boolean;
           ) : (
             <FlatList
               data={lists}
+              initialNumToRender={12}
+              maxToRenderPerBatch={8}
+              windowSize={7}
               extraData={collection}
               keyExtractor={(x) => x.key}
               contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 16 }}

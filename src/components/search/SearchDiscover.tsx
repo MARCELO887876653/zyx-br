@@ -154,6 +154,9 @@ export function SearchDiscover({ availW }: { availW?: number } = {}) {
               key={tab}
               horizontal
               data={hero}
+              initialNumToRender={3}
+              maxToRenderPerBatch={3}
+              windowSize={5}
               keyExtractor={(i) => i.key}
               showsHorizontalScrollIndicator={false}
               snapToInterval={step}

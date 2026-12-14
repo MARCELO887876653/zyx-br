@@ -53,7 +53,7 @@ export function PopButton({ label, onPress, kind = 'paper', icon, disabled, styl
 // Round back button with an arrow
 export function BackButton({ onPress }: { onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="Back" hitSlop={6}>
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel="Voltar" hitSlop={6}>
       {({ pressed }) => (
         <Hard pressed={pressed} style={[styles.btn, { width: 54, paddingHorizontal: 0, backgroundColor: OB.paper }]}>
           <Text style={[styles.btnText, { fontSize: 20 }]}>←</Text>

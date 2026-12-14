@@ -141,14 +141,14 @@ export function AdminScreen() {
   };
   const header = (
     <View>
-      <PageHeader title="Admin" />
+      <PageHeader title="Administração" />
       <Text style={{ color: textSecondary, marginTop: 8 }}>
-        {devices ? `${devices.length} devices · ` : ''}last 7 days: {ready ? `${counts.red} red · ${counts.yellow} yellow · ${counts.green} green` : '…'}
+        {devices ? `${devices.length} devices · ` : ''}últimos 7 dias: {ready ? `${counts.red} red · ${counts.yellow} yellow · ${counts.green} green` : '…'}
       </Text>
 
       <View style={[styles.search, { backgroundColor: surface }, popEdge()]}>
         <Ionicons name="search" size={16} color={textSecondary} />
-        <TextInput value={q} onChangeText={setQ} placeholder="Model, OS or version" placeholderTextColor={textSecondary} style={{ flex: 1, color: text, paddingVertical: 8 }} />
+        <TextInput value={q} onChangeText={setQ} placeholder="Modelo, sistema ou versão" placeholderTextColor={textSecondary} style={{ flex: 1, color: text, paddingVertical: 8 }} />
       </View>
       <View style={{ flexDirection: 'row', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
         {(['all', 'red', 'yellow', 'green'] as const).map((f) => (
@@ -156,13 +156,13 @@ export function AdminScreen() {
         ))}
       </View>
 
-      <Group label="Tools" color={GROUP_COLORS.lilac}>
-        <Row first title="Preview welcome screens" hint="Sign-in poster, genres, what's inside, look, drop the needle. Nothing is saved." onPress={previewWelcome} right={<Ionicons name="chevron-forward" size={18} color={textSecondary} />} />
+      <Group label="Ferramentas" color={GROUP_COLORS.lilac}>
+        <Row first title="Prévia das telas de boas-vindas" hint="Login, gêneros, recursos, aparência e vitrola. Nada é salvo." onPress={previewWelcome} right={<Ionicons name="chevron-forward" size={18} color={textSecondary} />} />
       </Group>
 
       {err && <Text style={{ color: '#E5484D', marginTop: 16 }}>{err}</Text>}
       {(!devices || !ready) && !err && <ActivityIndicator style={{ marginTop: 30 }} color={theme.colors.accentText} />}
-      {devices && ready && <Text style={{ color: textSecondary, marginTop: 26, marginBottom: 4, fontWeight: '800' }}>Devices</Text>}
+      {devices && ready && <Text style={{ color: textSecondary, marginTop: 26, marginBottom: 4, fontWeight: '800' }}>Dispositivos</Text>}
     </View>
   );
 
@@ -176,14 +176,14 @@ export function AdminScreen() {
       showsVerticalScrollIndicator={false}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       ListHeaderComponent={header}
-      ListEmptyComponent={devices && ready ? <Row first title="No devices" /> : undefined}
+      ListEmptyComponent={devices && ready ? <Row first title="Nenhum dispositivo" /> : undefined}
       renderItem={({ item: { d, s } }) => (
         <View style={{ marginTop: 8, borderRadius: 14, overflow: 'hidden', backgroundColor: surface }}>
           <Row
             first
             left={<Dot s={s} />}
-            title={d.model || 'Unknown device'}
-            hint={`${d.os} · ZYX ${d.app_version}${d.channel ? ` (${d.channel})` : ''} · seen ${ago(d.last_seen)} ago`}
+            title={d.model || 'Dispositivo desconhecido'}
+            hint={`${d.os} · ZYX ${d.app_version}${d.channel ? ` (${d.channel})` : ''} · último acesso ${ago(d.last_seen)} atrás`}
             onPress={() => push({ type: 'adminDevice', id: d.device_id })}
             right={<Ionicons name="chevron-forward" size={18} color={textSecondary} />}
           />
@@ -243,7 +243,7 @@ export function AdminDeviceScreen({ id }: { id: string }) {
           <Tap kind="button" radius={14} onPress={() => setOpen(null)} hitSlop={10}>
             <Ionicons name="chevron-back" size={26} color={text} />
           </Tap>
-          <Text style={{ flex: 1, color: text, fontSize: 18, fontWeight: '800' }}>Log {open.day}</Text>
+          <Text style={{ flex: 1, color: text, fontSize: 18, fontWeight: '800' }}>Registro {open.day}</Text>
           <Tap kind="button" radius={14} onPress={() => Share.share({ message: open.text }).catch(() => {})} hitSlop={10}>
             <Ionicons name="share-outline" size={22} color={text} />
           </Tap>
@@ -276,13 +276,13 @@ export function AdminDeviceScreen({ id }: { id: string }) {
       {device && (
         <Text style={{ color: textSecondary, marginTop: 8, lineHeight: 20 }}>
           {device.os} · ZYX {device.app_version}
-          {device.channel ? ` (${device.channel})` : ''} · update {device.update_id.slice(0, 8)}
-          {'\n'}first seen {ago(device.first_seen)} ago · last seen {ago(device.last_seen)} ago
+          {device.channel ? ` (${device.channel})` : ''} · atualização {device.update_id.slice(0, 8)}
+          {'\n'}primeiro acesso {ago(device.first_seen)} atrás · último acesso {ago(device.last_seen)} atrás
           {'\n'}id {device.device_id}
         </Text>
       )}
-      <Group label="Days" color={GROUP_COLORS.yellow}>
-        {days.length === 0 && <Row first title="No reports yet" />}
+      <Group label="Dias" color={GROUP_COLORS.yellow}>
+        {days.length === 0 && <Row first title="Nenhum relatório ainda" />}
         {days.map((d, i) => {
           const s = statusOf([{ ...d, day: new Date().toISOString().slice(0, 10) }]);
           const req = requests[d.day];
@@ -309,13 +309,13 @@ export function AdminDeviceScreen({ id }: { id: string }) {
                   <ActivityIndicator color={theme.colors.accentText} />
                 ) : has ? (
                   <Tap kind="button" radius={14} onPress={() => view(d.day)} style={[styles.btn, { backgroundColor: theme.colors.accent }, popEdge()]}>
-                    <Text style={{ color: theme.colors.onAccent, fontWeight: '800', fontSize: 12 }}>View log</Text>
+                    <Text style={{ color: theme.colors.onAccent, fontWeight: '800', fontSize: 12 }}>Ver registro</Text>
                   </Tap>
                 ) : req === false ? (
-                  <Text style={{ color: textSecondary, fontSize: 12, fontWeight: '700', maxWidth: 90, textAlign: 'right' }}>Requested · next app open</Text>
+                  <Text style={{ color: textSecondary, fontSize: 12, fontWeight: '700', maxWidth: 90, textAlign: 'right' }}>Solicitado · na próxima abertura</Text>
                 ) : (
                   <Tap kind="button" radius={14} onPress={() => ask(d.day)} style={[styles.btn, { backgroundColor: theme.colors.surface, borderWidth: 1, borderColor: theme.colors.border }, popEdge()]}>
-                    <Text style={{ color: text, fontWeight: '800', fontSize: 12 }}>Request log</Text>
+                    <Text style={{ color: text, fontWeight: '800', fontSize: 12 }}>Solicitar registro</Text>
                   </Tap>
                 )
               }

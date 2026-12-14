@@ -828,10 +828,10 @@ export function EditHome({ onClose, bare }: { onClose?: () => void; bare?: boole
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
                 <Ionicons name={on ? 'checkmark-circle' : 'ellipse-outline'} size={22} color={on ? accentText : textSecondary} />
                 <View style={{ flexDirection: 'row', gap: 2 }}>
-                  <Tap kind="button" radius={12} onPress={() => move(i, -1)} hitSlop={6} disabled={i === 0} accessibilityLabel="move earlier" style={{ opacity: i === 0 ? 0.25 : 1, padding: 2 }}>
+                  <Tap kind="button" radius={12} onPress={() => move(i, -1)} hitSlop={6} disabled={i === 0} accessibilityLabel="Mover para cima" style={{ opacity: i === 0 ? 0.25 : 1, padding: 2 }}>
                     <Ionicons name="chevron-back" size={18} color={text} />
                   </Tap>
-                  <Tap kind="button" radius={12} onPress={() => move(i, 1)} hitSlop={6} disabled={i === sections.length - 1} accessibilityLabel="move later" style={{ opacity: i === sections.length - 1 ? 0.25 : 1, padding: 2 }}>
+                  <Tap kind="button" radius={12} onPress={() => move(i, 1)} hitSlop={6} disabled={i === sections.length - 1} accessibilityLabel="Mover para baixo" style={{ opacity: i === sections.length - 1 ? 0.25 : 1, padding: 2 }}>
                     <Ionicons name="chevron-forward" size={18} color={text} />
                   </Tap>
                 </View>

@@ -86,7 +86,7 @@ export function LogScreen({ day = null }: { day?: string | null }) {
     if (d === today) return t('log.today');
     if (d === dayOf(Date.now() - 86400000)) return t('log.yesterday');
     const [y, m, dd] = d.split('-').map(Number);
-    return new Date(y, m - 1, dd).toLocaleDateString(theme.language === 'vi' ? 'vi-VN' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    return new Date(y, m - 1, dd).toLocaleDateString(theme.language === 'pt-BR' ? 'pt-BR' : theme.language === 'vi' ? 'vi-VN' : 'en-US', { weekday: 'long', month: 'short', day: 'numeric' });
   };
   // Copy / Send file / Send to developer for one day
   const openSend = (m: DayMeta) =>
@@ -144,24 +144,24 @@ export function LogScreen({ day = null }: { day?: string | null }) {
         )}
       </View>
       {!day && <Text style={{ color: textSecondary, fontSize: 13, marginTop: 10 }}>{t('log.hint')}</Text>}
-      {/* Dò lỗi player đĩa than: tắt từng phần rồi mở / đóng player, xem nhật ký còn "khựng" không (tạm thời, sẽ gỡ).
+      {/* Diagnóstico do player de vinil: tắt từng phần rồi mở / đóng player, xem nhật ký còn "khựng" không (tạm thời, sẽ gỡ).
           Ẩn ở bản ổn định cho người dùng (kênh production) */}
       {!day && !isStableBuild() && (
       <View style={[styles.debugBox, { borderColor: border, backgroundColor: surface }]}>
         <Tap kind="button" radius={14} onPress={() => setDebugOpen((v) => !v)} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Ionicons name="bug-outline" size={18} color={text} />
-          <Text style={{ flex: 1, color: text, fontWeight: '800', fontSize: 15 }}>Dò lỗi player đĩa than</Text>
+          <Text style={{ flex: 1, color: text, fontWeight: '800', fontSize: 15 }}>Diagnóstico do player de vinil</Text>
           <Text style={{ color: textSecondary, fontSize: 12 }}>{offCount ? `tắt ${offCount}` : 'đủ'}</Text>
           <Ionicons name={debugOpen ? 'chevron-up' : 'chevron-down'} size={18} color={textSecondary} />
         </Tap>
         {debugOpen && (
           <View style={{ marginTop: 8 }}>
             <Text style={{ color: textSecondary, fontSize: 12, marginBottom: 6 }}>
-              Tắt một phần → mở / đóng player 3–4 lần → xem "luồng JS khựng" / "giao diện khựng" còn không. Mỗi lần bật / tắt đều ghi vào nhật ký.
+              Desative um recurso, abra e feche o player 3–4 vezes e verifique se os travamentos continuam. Cada alteração é registrada.
             </Text>
             {VINYL_FLAGS.map(([k, name]) => (
               // Chạm cả dòng để bật / tắt. (Trước dùng Switch của iOS nhưng gạt không ăn trên màn này — log không có dòng
-              // "dò lỗi: TẮT" nào; nút Pressable "Bật lại tất cả" thì ăn → dùng Pressable cho chắc)
+              // "dò lỗi: TẮT" nào; nút Pressable "Reativar tudo" thì ăn → dùng Pressable cho chắc)
               <Tap kind="row" radius={12} key={k} onPress={() => setVinylFlag(k, !vflags[k])} style={styles.debugRow} hitSlop={4}>
                 <Text style={{ flex: 1, color: vflags[k] ? text : textSecondary, fontSize: 14 }}>{name}</Text>
                 <View style={[styles.pill, { backgroundColor: vflags[k] ? accent : border }]}>
@@ -170,7 +170,7 @@ export function LogScreen({ day = null }: { day?: string | null }) {
               </Tap>
             ))}
             <Tap kind="button" radius={14} onPress={resetVinylFlags} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
-              <Text style={{ color: accentText, fontWeight: '700' }}>Bật lại tất cả</Text>
+              <Text style={{ color: accentText, fontWeight: '700' }}>Reativar tudo</Text>
             </Tap>
           </View>
         )}
@@ -179,14 +179,14 @@ export function LogScreen({ day = null }: { day?: string | null }) {
         <>
         <Tap kind="button" radius={14} onPress={() => setFpsOpen((v) => !v)} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 }}>
           <Ionicons name="speedometer-outline" size={18} color={text} />
-          <Text style={{ flex: 1, color: text, fontWeight: '800', fontSize: 15 }}>Dò fps</Text>
+          <Text style={{ flex: 1, color: text, fontWeight: '800', fontSize: 15 }}>Diagnóstico de FPS</Text>
           <Text style={{ color: textSecondary, fontSize: 12 }}>{pOff ? `tắt ${pOff}` : 'đủ'}</Text>
           <Ionicons name={fpsOpen ? 'chevron-up' : 'chevron-down'} size={18} color={textSecondary} />
         </Tap>
         {fpsOpen && (
           <View style={{ marginTop: 8 }}>
             <Text style={{ color: textSecondary, fontSize: 12, marginBottom: 6 }}>
-              Bật đồng hồ fps → sang Thư viện cuộn thử → quay lại đây tắt một phần → cuộn lại, so số. Mỗi lần bật / tắt đều ghi vào nhật ký.
+              Ative o medidor de FPS, role a biblioteca, desative um recurso e compare. Cada alteração é registrada.
             </Text>
             {([['meter', 'Đồng hồ fps (góc trên phải)'], ...PERF_FLAGS] as const).map(([k, name]) => (
               <Tap kind="row" radius={12} key={k} onPress={() => setPerfFlag(k, !pflags[k])} style={styles.debugRow} hitSlop={4}>
@@ -197,53 +197,53 @@ export function LogScreen({ day = null }: { day?: string | null }) {
               </Tap>
             ))}
             {/* automatic benchmark: scrolls the page by itself once per switch and shows a table in the meter */}
-            <Text style={{ color: textSecondary, fontSize: 12, marginTop: 8 }}>Đo tự động: bấm nút, trong 8 giây mở đúng trang đó rồi để yên khoảng 1 phút rưỡi. Bảng kết quả hiện ở ô fps.</Text>
+            <Text style={{ color: textSecondary, fontSize: 12, marginTop: 8 }}>Medição automática: toque no botão, abra a tela indicada em até 8 segundos e aguarde cerca de 90 segundos. O resultado aparece no medidor.</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-              {([['library', 'Thư viện (Playlists)'], ['home', 'Home (Song hoặc Feed)']] as const).map(([k, name]) => (
+              {([['library', 'Biblioteca (Playlists)'], ['home', 'Início (Músicas ou Feed)']] as const).map(([k, name]) => (
                 <Tap kind="button" radius={14} key={k} onPress={() => runBench(k, name)} style={[styles.pill, { backgroundColor: accent, paddingHorizontal: 12, paddingVertical: 8 }]}>
-                  <Text style={{ color: onAccent, fontWeight: '800', fontSize: 12 }}>Đo {name}</Text>
+                  <Text style={{ color: onAccent, fontWeight: '800', fontSize: 12 }}>Medir {name}</Text>
                 </Tap>
               ))}
             </View>
             <Tap kind="button" radius={14} onPress={resetPerfFlags} style={{ alignSelf: 'flex-start', marginTop: 6 }}>
-              <Text style={{ color: accentText, fontWeight: '700' }}>Bật lại tất cả</Text>
+              <Text style={{ color: accentText, fontWeight: '700' }}>Reativar tudo</Text>
             </Tap>
           </View>
         )}
         </>
         )}
-        {/* Glass Lab (beta): compare every glass material, dock vs in-page */}
+        {/* Laboratório de vidro (beta): compare every glass material, dock vs in-page */}
         <Tap kind="button" radius={14} onPress={() => setLabOpen((v) => !v)} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 }}>
           <Ionicons name="color-filter-outline" size={18} color={text} />
-          <Text style={{ flex: 1, color: text, fontWeight: '800', fontSize: 15 }}>Glass Lab</Text>
+          <Text style={{ flex: 1, color: text, fontWeight: '800', fontSize: 15 }}>Laboratório de vidro</Text>
           <Ionicons name={labOpen ? 'chevron-up' : 'chevron-down'} size={18} color={textSecondary} />
         </Tap>
         {labOpen && <GlassLab text={text} sub={textSecondary} />}
-        {/* Black box tests (beta): send a log snapshot now, or crash the app natively to test the next-launch report */}
+        {/* Caixa-preta tests (beta): send a log snapshot now, or crash the app natively to test the next-launch report */}
         <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
           <Tap
             kind="button"
             radius={14}
             onPress={() => {
               blackBoxSnapshot('test', 'manual test from the Log screen');
-              Alert.alert('Black box', 'Log snapshot sent to Sentry.');
+              Alert.alert('Caixa-preta', 'Registro enviado ao Sentry.');
             }}
             style={{ flex: 1, minHeight: 44, borderRadius: 12, borderWidth: StyleSheet.hairlineWidth, borderColor: textSecondary, alignItems: 'center', justifyContent: 'center' }}
           >
-            <Text style={{ color: text, fontWeight: '700' }}>Send log now</Text>
+            <Text style={{ color: text, fontWeight: '700' }}>Enviar registro agora</Text>
           </Tap>
           <Tap
             kind="button"
             radius={14}
             onPress={() =>
-              Alert.alert('Crash the app?', 'ZYX closes immediately. Open it again: the log before the crash is sent to Sentry.', [
+              Alert.alert('Simular fechamento inesperado?', 'O ZYX fecha imediatamente. Ao reabrir, o registro anterior pode ser enviado ao Sentry.', [
                 { text: 'Cancel', style: 'cancel' },
                 { text: 'Crash', style: 'destructive', onPress: () => Sentry.nativeCrash() },
               ])
             }
             style={{ flex: 1, minHeight: 44, borderRadius: 12, backgroundColor: '#c0392b', alignItems: 'center', justifyContent: 'center' }}
           >
-            <Text style={{ color: '#fff', fontWeight: '700' }}>Simulate crash</Text>
+            <Text style={{ color: '#fff', fontWeight: '700' }}>Simular falha</Text>
           </Tap>
         </View>
       </View>

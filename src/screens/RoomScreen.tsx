@@ -211,7 +211,8 @@ export function RoomScreen({ id }: { id: string }) {
     [id, pageW, insets.right],
   );
 
-  const textCount = messages.filter((m) => m.kind === 'text').length;
+  const textCount = useMemo(() => messages.filter((m) => m.kind === 'text').length, [messages]);
+  const chatRows = useMemo(() => messages.filter((m) => m.kind === 'text' || m.kind === 'join').slice(-80).reverse(), [messages]);
   useEffect(() => {
     if (pane === 'chat') setSeen(textCount);
   }, [pane, textCount]);
@@ -341,13 +342,13 @@ export function RoomScreen({ id }: { id: string }) {
   const hostTiles = (h: number) =>
     isHost && (
       <View style={{ flexDirection: 'row', gap: 8, alignSelf: 'stretch', marginTop: h >= 50 ? 14 : 10 }}>
-        <Tap kind="button" radius={Math.round(h / 3)} onPress={() => control('prev')} accessibilityLabel="prev" style={[styles.tile, { height: h, width: h + 4, borderRadius: Math.round(h / 3) }, skin.tile]}>
+        <Tap kind="button" radius={Math.round(h / 3)} onPress={() => control('prev')} accessibilityLabel="Música anterior" style={[styles.tile, { height: h, width: h + 4, borderRadius: Math.round(h / 3) }, skin.tile]}>
           <Ionicons name="play-skip-back" size={h >= 50 ? 20 : 17} color={skin.onTile} />
         </Tap>
         <Tap kind="button" radius={Math.round(h / 3)} onPress={() => control(paused ? 'play' : 'pause')} accessibilityLabel={paused ? 'play' : 'pause'} style={[styles.tile, { height: h, flex: 1, borderRadius: Math.round(h / 3) }, skin.tile]}>
           <Ionicons name={paused ? 'play' : 'pause'} size={h >= 50 ? 24 : 20} color={skin.onTile} />
         </Tap>
-        <Tap kind="button" radius={Math.round(h / 3)} onPress={() => control('next')} accessibilityLabel="next" style={[styles.tile, { height: h, width: h + 4, borderRadius: Math.round(h / 3) }, skin.tile]}>
+        <Tap kind="button" radius={Math.round(h / 3)} onPress={() => control('next')} accessibilityLabel="Próxima música" style={[styles.tile, { height: h, width: h + 4, borderRadius: Math.round(h / 3) }, skin.tile]}>
           <Ionicons name="play-skip-forward" size={h >= 50 ? 20 : 17} color={skin.onTile} />
         </Tap>
       </View>
@@ -363,7 +364,6 @@ export function RoomScreen({ id }: { id: string }) {
     </View>
   );
 
-  const chatRows = messages.filter((m) => m.kind === 'text' || m.kind === 'join').slice(-80).reverse();
   const paneBody =
     pane === 'chat' ? (
       <View style={{ flex: 1, minHeight: 0 }}>
@@ -375,6 +375,9 @@ export function RoomScreen({ id }: { id: string }) {
           <FlatList
             inverted
             data={chatRows}
+            initialNumToRender={12}
+            maxToRenderPerBatch={8}
+            windowSize={7}
             keyExtractor={(m) => m.id}
             showsVerticalScrollIndicator={false}
             keyboardShouldPersistTaps="handled"

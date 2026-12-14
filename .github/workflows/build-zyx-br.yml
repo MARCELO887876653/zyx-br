@@ -1,0 +1,63 @@
+name: ZYX BR - APK Android
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 17
+      - name: Instalar dependências
+        run: npm ci
+      - name: Validar PT-BR e TypeScript
+        run: |
+          node scripts/check-pt-br.cjs
+          npx tsc --noEmit
+      - name: Gerar projeto Android
+        run: |
+          node scripts/ci/build-number.js
+          npx expo prebuild --platform android --no-install
+          node scripts/ci/android-release-tuning.js
+      - name: Configurar assinatura própria (opcional para teste)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: node scripts/ci/android-signing.js
+      - name: Compilar APK
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          SENTRY_ALLOW_FAILURE: true
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a,armeabi-v7a -Pandroid.enableMinifyInReleaseBuilds=true -Pexpo.useLegacyPackaging=true --no-daemon
+      - name: Verificar APK e gerar SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          cp android/app/build/outputs/apk/release/app-arm64-v8a-release.apk ZYX-BR-arm64.apk
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          TOOLS="$(find "$SDK/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -1)"
+          "$TOOLS/apksigner" verify --verbose --print-certs ZYX-BR-arm64.apk
+          "$TOOLS/zipalign" -c -P 16 -v 4 ZYX-BR-arm64.apk
+          sha256sum ZYX-BR-arm64.apk | tee ZYX-BR-arm64.sha256
+          ls -lh ZYX-BR-arm64.apk
+      - uses: actions/upload-artifact@v5
+        with:
+          name: ZYX-BR-Android-arm64
+          path: |
+            ZYX-BR-arm64.apk
+            ZYX-BR-arm64.sha256
+            LICENSE
+          if-no-files-found: error

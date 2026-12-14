@@ -121,7 +121,7 @@ export function ProfileHeroCard({
       })()}
       <View style={{ height: compact ? 26 : 110 }}>
         {onCover && (
-          <Tap kind="button" radius={18} onPress={onCover} hitSlop={8} accessibilityLabel="Cover" style={[styles.coverBtn, onImagePill(), coverLeft && { right: undefined, left: 12 }]}>
+          <Tap kind="button" radius={18} onPress={onCover} hitSlop={8} accessibilityLabel="Capa" style={[styles.coverBtn, onImagePill(), coverLeft && { right: undefined, left: 12 }]}>
             <Ionicons name="camera-outline" size={17} color={onImageText()} />
           </Tap>
         )}

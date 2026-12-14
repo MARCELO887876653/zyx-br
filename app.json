@@ -1,14 +1,14 @@
 {
   "expo": {
-    "name": "Zyx",
-    "slug": "zyx",
+    "name": "ZYX BR",
+    "slug": "zyx-br",
     "version": "1.4.0",
     "orientation": "default",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "com.henrywizzrd.zyx",
+      "bundleIdentifier": "com.zyxbr.player",
       "infoPlist": {
         "UIBackgroundModes": [
           "audio"
@@ -29,7 +29,7 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.henrywizzrd.zyx",
+      "package": "com.zyxbr.player",
       "permissions": [
         "android.permission.MODIFY_AUDIO_SETTINGS",
         "android.permission.FOREGROUND_SERVICE",
@@ -434,24 +434,16 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "ZYX cần truy cập ảnh để bạn chọn ảnh đại diện và ảnh bìa cho profile.",
-          "cameraPermission": "ZYX cần dùng camera để bạn chụp ảnh đại diện và ảnh bìa cho profile."
+          "photosPermission": "O ZYX BR precisa acessar suas fotos para escolher a foto de perfil e a capa.",
+          "cameraPermission": "O ZYX BR precisa da câmera para tirar fotos de perfil e capa."
         }
       ],
       [
         "expo-camera",
         {
-          "cameraPermission": "ZYX cần dùng camera để quét mã QR kết bạn và chụp ảnh cho profile.",
+          "cameraPermission": "O ZYX BR precisa da câmera para ler códigos QR e tirar fotos de perfil.",
           "microphonePermission": false,
           "recordAudioAndroid": false
-        }
-      ],
-      [
-        "@sentry/react-native/expo",
-        {
-          "url": "https://de.sentry.io/",
-          "organization": "zyx-sg",
-          "project": "react-native"
         }
       ],
       [
@@ -467,21 +459,12 @@
         }
       ]
     ],
-    "runtimeVersion": "1.4.0",
+    "runtimeVersion": "1.4.0-br.1",
     "updates": {
-      "checkAutomatically": "ON_LOAD",
-      "fallbackToCacheTimeout": 0,
-      "requestHeaders": {
-        "expo-channel-name": "preview"
-      },
-      "url": "https://u.expo.dev/7f4dcbef-7a9b-43e4-8cd6-6b6674c0ad03"
+      "enabled": false
     },
-    "extra": {
-      "eas": {
-        "projectId": "7f4dcbef-7a9b-43e4-8cd6-6b6674c0ad03"
-      }
-    },
-    "owner": "tysonneee",
-    "scheme": "zyx"
+    "extra": {},
+    "scheme": "zyx",
+    "description": "Player de música personalizado em português brasileiro, baseado no ZYX."
   }
 }

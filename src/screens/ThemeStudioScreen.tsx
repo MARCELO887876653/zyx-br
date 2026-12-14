@@ -204,12 +204,12 @@ export function ThemeStudioScreen() {
         ) : theme.style === 'dot' ? (
           // Dot has its own light / dark and nothing else to pick: no background, no glass, one red accent
           <View style={{ marginTop: 18 }}>
-            <Row title="Dark" hint="Dot keeps its own light or dark look, apart from the Default themes" right={<Toggle value={theme.dot.dark} onChange={setDotDark} />} />
+            <Row title="Escuro" hint="O tema Dot mantém sua aparência clara ou escura, independentemente dos temas padrão." right={<Toggle value={theme.dot.dark} onChange={setDotDark} />} />
           </View>
         ) : theme.style === 'material' ? (
           // Material is its own theme too: light or dark, and one colour the whole palette grows from
           <View style={{ marginTop: 18 }}>
-            <Row title="Dark" hint="Material keeps its own light or dark look" right={<Toggle value={theme.material.dark} onChange={(dark) => setMaterial({ dark })} />} />
+            <Row title="Escuro" hint="Material mantém sua própria aparência clara ou escura." right={<Toggle value={theme.material.dark} onChange={(dark) => setMaterial({ dark })} />} />
             <Text style={[styles.section, { color: text, marginTop: 28 }]}>{t('studio.accent')}</Text>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 10 }}>
               {ACCENT_IDS.map((id) => (

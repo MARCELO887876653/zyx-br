@@ -4,7 +4,7 @@ import { PRESETS } from './presets';
 export const defaultTheme: Theme = {
   version: 1,
   name: 'Default Dark',
-  language: 'en',
+  language: 'pt-BR',
   preset: 'dark',
   accent: 'green', // buttons are green until the user picks another colour (Appearance)
   followSystem: true, // người dùng mới: theo sáng/tối của điện thoại

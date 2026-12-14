@@ -15,32 +15,32 @@ import { log } from './applog';
 export type AppIcon = { id: string | null; label: string; labelKey?: StringKey; preview: ImageSourcePropType; by?: string };
 export const APP_ICONS: AppIcon[] = [
   { id: null, label: 'Default', labelKey: 'appIcon.default', preview: require('../../assets/app-icons/previews/default.png') },
-  { id: 'Blue', label: 'Blue', preview: require('../../assets/app-icons/previews/blue.png') },
+  { id: 'Blue', label: 'Azul', preview: require('../../assets/app-icons/previews/blue.png') },
   { id: 'Aurora', label: 'Aurora', preview: require('../../assets/app-icons/previews/aurora.png') },
-  { id: 'Berry', label: 'Berry', preview: require('../../assets/app-icons/previews/berry.png') },
+  { id: 'Berry', label: 'Frutas vermelhas', preview: require('../../assets/app-icons/previews/berry.png') },
   { id: 'Coral', label: 'Coral', preview: require('../../assets/app-icons/previews/coral.png') },
-  { id: 'Cyan', label: 'Cyan', preview: require('../../assets/app-icons/previews/cyan.png') },
-  { id: 'Electric', label: 'Electric', preview: require('../../assets/app-icons/previews/electric.png') },
-  { id: 'Indigo', label: 'Indigo', preview: require('../../assets/app-icons/previews/indigo.png') },
-  { id: 'Lavender', label: 'Lavender', preview: require('../../assets/app-icons/previews/lavender.png') },
-  { id: 'Lime', label: 'Lime', preview: require('../../assets/app-icons/previews/lime.png') },
-  { id: 'Midnight', label: 'Midnight', preview: require('../../assets/app-icons/previews/midnight.png') },
-  { id: 'Mint', label: 'Mint', preview: require('../../assets/app-icons/previews/mint.png') },
-  { id: 'Ocean', label: 'Ocean', preview: require('../../assets/app-icons/previews/ocean.png') },
-  { id: 'Orange', label: 'Orange', preview: require('../../assets/app-icons/previews/orange.png') },
-  { id: 'Pink', label: 'Pink', preview: require('../../assets/app-icons/previews/pink.png') },
-  { id: 'Prism', label: 'Prism', preview: require('../../assets/app-icons/previews/prism.png') },
-  { id: 'Purple', label: 'Purple', preview: require('../../assets/app-icons/previews/purple.png') },
-  { id: 'Sunset', label: 'Sunset', preview: require('../../assets/app-icons/previews/sunset.png') },
-  { id: 'Teal', label: 'Teal', preview: require('../../assets/app-icons/previews/teal.png') },
-  { id: 'Violet', label: 'Violet', preview: require('../../assets/app-icons/previews/violet.png') },
-  { id: 'Yellow', label: 'Yellow', preview: require('../../assets/app-icons/previews/yellow.png') },
-  { id: 'Spring', label: 'Spring', preview: require('../../assets/app-icons/previews/spring.png') },
-  { id: 'Summer', label: 'Summer', preview: require('../../assets/app-icons/previews/summer.png') },
-  { id: 'Autumn', label: 'Autumn', preview: require('../../assets/app-icons/previews/autumn.png') },
-  { id: 'Winter', label: 'Winter', preview: require('../../assets/app-icons/previews/winter.png') },
-  { id: 'Halloween', label: 'Halloween', preview: require('../../assets/app-icons/previews/halloween.png') },
-  { id: 'Christmas', label: 'Christmas', preview: require('../../assets/app-icons/previews/christmas.png') },
+  { id: 'Cyan', label: 'Ciano', preview: require('../../assets/app-icons/previews/cyan.png') },
+  { id: 'Electric', label: 'Azul elétrico', preview: require('../../assets/app-icons/previews/electric.png') },
+  { id: 'Indigo', label: 'Índigo', preview: require('../../assets/app-icons/previews/indigo.png') },
+  { id: 'Lavender', label: 'Lavanda', preview: require('../../assets/app-icons/previews/lavender.png') },
+  { id: 'Lime', label: 'Limão', preview: require('../../assets/app-icons/previews/lime.png') },
+  { id: 'Midnight', label: 'Meia-noite', preview: require('../../assets/app-icons/previews/midnight.png') },
+  { id: 'Mint', label: 'Menta', preview: require('../../assets/app-icons/previews/mint.png') },
+  { id: 'Ocean', label: 'Oceano', preview: require('../../assets/app-icons/previews/ocean.png') },
+  { id: 'Orange', label: 'Laranja', preview: require('../../assets/app-icons/previews/orange.png') },
+  { id: 'Pink', label: 'Rosa', preview: require('../../assets/app-icons/previews/pink.png') },
+  { id: 'Prism', label: 'Prisma', preview: require('../../assets/app-icons/previews/prism.png') },
+  { id: 'Purple', label: 'Roxo', preview: require('../../assets/app-icons/previews/purple.png') },
+  { id: 'Sunset', label: 'Pôr do sol', preview: require('../../assets/app-icons/previews/sunset.png') },
+  { id: 'Teal', label: 'Verde-azulado', preview: require('../../assets/app-icons/previews/teal.png') },
+  { id: 'Violet', label: 'Violeta', preview: require('../../assets/app-icons/previews/violet.png') },
+  { id: 'Yellow', label: 'Amarelo', preview: require('../../assets/app-icons/previews/yellow.png') },
+  { id: 'Spring', label: 'Primavera', preview: require('../../assets/app-icons/previews/spring.png') },
+  { id: 'Summer', label: 'Verão', preview: require('../../assets/app-icons/previews/summer.png') },
+  { id: 'Autumn', label: 'Outono', preview: require('../../assets/app-icons/previews/autumn.png') },
+  { id: 'Winter', label: 'Inverno', preview: require('../../assets/app-icons/previews/winter.png') },
+  { id: 'Halloween', label: 'Dia das Bruxas', preview: require('../../assets/app-icons/previews/halloween.png') },
+  { id: 'Christmas', label: 'Natal', preview: require('../../assets/app-icons/previews/christmas.png') },
 ];
 
 // Wordmark icons (10/12/2026): two letter shapes, each in six colours. The user picks a shape and a colour and the app
@@ -84,13 +84,13 @@ export function parseWordIcon(id: string | null): { shape: WordShape; color: Wor
 }
 // Seasonal icons drawn for the wordmark
 export const SEASONAL_ICONS: AppIcon[] = [
-  { id: 'ZxalChristmas', label: 'Christmas', preview: require('../../assets/app-icons/previews/zxal-christmas.png') },
+  { id: 'ZxalChristmas', label: 'Natal', preview: require('../../assets/app-icons/previews/zxal-christmas.png') },
 ];
 
 // Partner icons (12/12): icons made for ZYX by people from the community, credited by name.
 // A new icon is a native change: it can only be set on builds made after it was added (v1.4.0 and later).
 export const PARTNER_ICONS: AppIcon[] = [
-  { id: 'PartnerRain', label: 'Rainy glass', by: 'z4nex', preview: require('../../assets/app-icons/previews/z4nex-rain.png') },
+  { id: 'PartnerRain', label: 'Vidro chuvoso', by: 'z4nex', preview: require('../../assets/app-icons/previews/z4nex-rain.png') },
 ];
 
 type NativeIcons = {

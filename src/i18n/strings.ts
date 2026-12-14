@@ -2,8 +2,9 @@
 // Thêm câu mới: thêm vào `vi` trước, TypeScript sẽ báo lỗi cho tới khi `en` cũng có câu đó.
 // {tên} trong câu sẽ được thay bằng giá trị truyền vào, ví dụ t('col.songs', { n: 12 }).
 
-export type Language = 'vi' | 'en';
+export type Language = 'vi' | 'en' | 'pt-BR';
 export const LANGUAGES: { id: Language; label: string }[] = [
+  { id: 'pt-BR', label: 'Português (Brasil)' },
   { id: 'vi', label: 'Tiếng Việt' },
   { id: 'en', label: 'English' },
 ];

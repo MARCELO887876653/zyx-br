@@ -160,7 +160,7 @@ export function RoomCoverPicker({
   const list = (
     <Animated.View key={step} entering={reduced ? undefined : FadeIn.duration(160)} style={{ maxHeight: height * 0.68 }}>
       <View style={styles.listHead}>
-        <Tap kind="button" radius={18} hitSlop={8} onPress={() => (initial ? close() : (setStep('menu'), setQ('')))} accessibilityLabel="back" style={styles.back}>
+        <Tap kind="button" radius={18} hitSlop={8} onPress={() => (initial ? close() : (setStep('menu'), setQ('')))} accessibilityLabel="Voltar" style={styles.back}>
           <Ionicons name="chevron-back" size={22} color={text} />
         </Tap>
         <Text style={[styles.title, { color: text, marginBottom: 0, flex: 1 }]}>{step === 'songs' ? t('room.cover.song') : step === 'albums' ? t('room.cover.album') : t('room.cover.playlist')}</Text>

@@ -1,4 +1,4 @@
-// Welcome 2/3: "What's inside" — stacked colour bands (masterclass categories style). One band is open at a time
+// Welcome 2/3: "O que te espera" — stacked colour bands (masterclass categories style). One band is open at a time
 // and plays a tiny live demo; tapping another one slides it open while the open one closes.
 import React, { useEffect, useState } from 'react';
 import { LayoutChangeEvent, StyleSheet, View } from 'react-native';
@@ -13,14 +13,14 @@ const CLOSED = 72; // a closed band shows its title
 const OVERLAP = 16; // each band tucks under the one above
 type Band = { key: 'lyrics' | 'queue' | 'stats' | 'people'; title: string; sub: string; color: string };
 const BANDS: Band[] = [
-  { key: 'lyrics', title: 'Lyrics', sub: 'line by line', color: '#FFD23F' },
-  { key: 'queue', title: 'Queue', sub: 'never runs out', color: '#FF7A59' },
-  { key: 'stats', title: 'Stats', sub: 'your month', color: '#7CC8F8' },
-  { key: 'people', title: 'People', sub: 'community', color: '#6FE3A5' },
+  { key: 'lyrics', title: 'Letras', sub: 'linha por linha', color: '#FFD23F' },
+  { key: 'queue', title: 'Fila', sub: 'música sem parar', color: '#FF7A59' },
+  { key: 'stats', title: 'Estatísticas', sub: 'seu mês', color: '#7CC8F8' },
+  { key: 'people', title: 'Pessoas', sub: 'comunidade', color: '#6FE3A5' },
 ];
 
 // Lines made up for this demo
-const LINES = ['Neon on the bridge again', 'Your jacket smells like rain', 'We turn the radio up loud', "Saigon, don't fall asleep"];
+const LINES = ['Neon na ponte outra vez', 'Sua jaqueta tem cheiro de chuva', 'Aumentamos o som do rádio', "Saigon, não adormeça"];
 function LyricsDemo({ live }: { live: boolean }) {
   const [i, setI] = useState(0);
   useEffect(() => {
@@ -40,11 +40,11 @@ function LyricsDemo({ live }: { live: boolean }) {
 }
 
 const SONGS = [
-  ['Midnight Scooter', '#FFD23F'],
-  ['Paper Planes Home', '#A98BF5'],
-  ['Low Tide', '#7CC8F8'],
-  ['Rooftop 2AM', '#6FE3A5'],
-  ['Static Heart', '#FF9BD0'],
+  ['Scooter à meia-noite', '#FFD23F'],
+  ['Aviões de papel', '#A98BF5'],
+  ['Maré baixa', '#7CC8F8'],
+  ['Terraço às duas', '#6FE3A5'],
+  ['Coração estático', '#FF9BD0'],
 ];
 function QueueDemo({ live }: { live: boolean }) {
   const [n, setN] = useState(3);
@@ -86,7 +86,7 @@ function StatsDemo({ live }: { live: boolean }) {
           <Bar key={k} h={h} k={k} live={live} />
         ))}
       </View>
-      <Text style={[styles.qText, { marginTop: 8 }]}>14 h 20 min this month · top genre Indie</Text>
+      <Text style={[styles.qText, { marginTop: 8 }]}>14 h 20 min neste mês · gênero favorito: Indie</Text>
     </View>
   );
 }
@@ -106,8 +106,8 @@ function PeopleDemo({ live }: { live: boolean }) {
   const st = useAnimatedStyle(() => ({ transform: [{ scale: s.value }] }));
   return (
     <View style={styles.post}>
-      <Text style={[styles.qText, { fontSize: 14 }]}>minh.anh shared a song</Text>
-      <Text style={{ color: OB.ink, fontSize: 13, marginTop: 2 }}>This one is on repeat all week.</Text>
+      <Text style={[styles.qText, { fontSize: 14 }]}>minh.anh compartilhou uma música</Text>
+      <Text style={{ color: OB.ink, fontSize: 13, marginTop: 2 }}>Estou ouvindo esta a semana toda.</Text>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 }}>
         <Animated.Text style={[{ color: '#E5484D', fontSize: 18 }, st]}>♥</Animated.Text>
         <Text style={styles.qText}>{likes}</Text>
@@ -156,7 +156,7 @@ export function InsideStep({ onBack, onNext, scale }: { onBack: () => void; onNe
     <View style={{ flex: 1 }}>
       <Dots at={1} />
       <Headline size={44 * scale} style={{ marginTop: 14, marginBottom: 12 }}>
-        {"What's inside"}
+        {"O que te espera"}
       </Headline>
       <View style={{ flex: 1, overflow: 'hidden' }} onLayout={(e: LayoutChangeEvent) => setAvail(e.nativeEvent.layout.height)}>
         {avail > 0 &&
@@ -176,7 +176,7 @@ export function InsideStep({ onBack, onNext, scale }: { onBack: () => void; onNe
       </View>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
         <BackButton onPress={onBack} />
-        <PopButton kind="ink" label="Next" onPress={onNext} style={{ flex: 1 }} />
+        <PopButton kind="ink" label="Avançar" onPress={onNext} style={{ flex: 1 }} />
       </View>
     </View>
   );

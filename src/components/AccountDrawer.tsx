@@ -220,7 +220,7 @@ export function AccountDrawer() {
               <Tap kind="button" radius={20} onPress={() => setLangOpen(true)} accessibilityLabel={`${t('settings.language')}: ${theme.language}`} style={[styles.chip, land && styles.chipLand, { backgroundColor: tileBg, borderColor: tileLine }]}>
                 <Ionicons name="language-outline" size={16} color={soft} />
                 <Text numberOfLines={1} style={{ color: soft, fontSize: 13, fontWeight: '600', flexShrink: 1 }}>{t('settings.language')}</Text>
-                <Text style={{ color: text, fontSize: 13, fontWeight: '700', marginLeft: 'auto' }}>{theme.language === 'vi' ? 'VN' : 'EN'}</Text>
+                <Text style={{ color: text, fontSize: 13, fontWeight: '700', marginLeft: 'auto' }}>{theme.language === 'pt-BR' ? 'BR' : theme.language === 'vi' ? 'VN' : 'EN'}</Text>
               </Tap>
             </View>
   );

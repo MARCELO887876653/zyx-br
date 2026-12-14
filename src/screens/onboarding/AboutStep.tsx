@@ -11,26 +11,26 @@ import { Tap } from '../../components/Tap';
 import { BackButton, Dots, Hard, Headline, OB, PopButton } from './kit';
 import type { MomentId } from '../../components/MomentsSection';
 
-const AGES = ['Under 18', '18–24', '25–34', '35–44', '45+'];
+const AGES = ['Menores de 18', '18–24', '25–34', '35–44', '45+'];
 const AGE_IDS = ['u18', '18-24', '25-34', '35-44', '45+'];
 const JOBS: [string, string][] = [
-  ['school', 'High school'],
-  ['uni', 'University'],
-  ['office', 'Office job'],
-  ['freelance', 'Freelance'],
-  ['creative', 'Creative work'],
-  ['other', 'Something else'],
+  ['school', 'Ensino médio'],
+  ['uni', 'Universidade'],
+  ['office', 'Trabalho de escritório'],
+  ['freelance', 'Autônomo'],
+  ['creative', 'Trabalho criativo'],
+  ['other', 'Outra atividade'],
 ];
 const MOMENT_CHOICES: [MomentId, string][] = [
-  ['wake', '☀️ Waking up'],
-  ['work', '💼 Working'],
-  ['study', '📚 Studying'],
-  ['workout', '🏋️ Working out'],
-  ['commute', '🚌 On the way'],
-  ['chill', '🍃 Unwinding'],
-  ['focus', '🎧 Focusing'],
-  ['party', '🎉 Partying'],
-  ['sleep', '🌙 Falling asleep'],
+  ['wake', '☀️ Acordando'],
+  ['work', '💼 Trabalhando'],
+  ['study', '📚 Estudando'],
+  ['workout', '🏋️ Treinando'],
+  ['commute', '🚌 No caminho'],
+  ['chill', '🍃 Relaxando'],
+  ['focus', '🎧 Concentrando'],
+  ['party', '🎉 Curtindo uma festa'],
+  ['sleep', '🌙 Indo dormir'],
 ];
 
 function Chip({ label, on, onPress }: { label: string; on: boolean; onPress: () => void }) {
@@ -68,16 +68,16 @@ export function AboutStep({ onBack, onNext, scale }: { onBack: () => void; onNex
   const skip = () => (page < 2 ? setPage(page + 1) : onNext());
   const back = () => (page > 0 ? setPage(page - 1) : onBack());
   const chosen = page === 0 ? !!age : page === 1 ? !!job : moments.length > 0;
-  const title = ['How old are you?', 'What do you do?', 'When do you listen?'][page];
-  const hint = ['So we can pick music people your age love.', 'Your days shape what you play.', 'Pick as many as you like. Home will have a mix ready.'][page];
+  const title = ['Qual é sua idade?', 'Qual é sua ocupação?', 'Quando você ouve música?'][page];
+  const hint = ['Para sugerirmos músicas que pessoas da sua idade gostam.', 'Sua rotina influencia o que você ouve.', 'Escolha quantas quiser. O início terá um mix pronto para você.'][page];
 
   return (
     <View style={{ flex: 1 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center' }}>
         <Dots at={page} />
         <View style={{ flex: 1 }} />
-        <Tap kind="button" radius={14} onPress={skip} hitSlop={10} accessibilityRole="button" accessibilityLabel="Skip">
-          <Text style={styles.skip}>Skip</Text>
+        <Tap kind="button" radius={14} onPress={skip} hitSlop={10} accessibilityRole="button" accessibilityLabel="Pular">
+          <Text style={styles.skip}>Pular</Text>
         </Tap>
       </View>
       <Animated.View key={page} entering={FadeIn.duration(220)} style={{ flex: 1 }}>
@@ -96,7 +96,7 @@ export function AboutStep({ onBack, onNext, scale }: { onBack: () => void; onNex
       </Animated.View>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 'auto' }}>
         <BackButton onPress={back} />
-        <PopButton kind="ink" label={chosen ? 'Next' : 'Skip'} onPress={chosen ? next : skip} style={{ flex: 1 }} />
+        <PopButton kind="ink" label={chosen ? 'Avançar' : 'Pular'} onPress={chosen ? next : skip} style={{ flex: 1 }} />
       </View>
     </View>
   );

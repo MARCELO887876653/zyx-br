@@ -210,9 +210,9 @@ export function GenresStep({ picked, setPicked, onNext, scale }: { picked: strin
     <View style={{ flex: 1 }}>
       <Dots at={0} />
       <Headline size={54 * scale} style={{ marginTop: 14 }}>
-        {'Pick your\nfavorite\ngenres'}
+        {'Escolha seus\ngêneros\nfavoritos'}
       </Headline>
-      <Text style={styles.sub}>Tap the ones you love. Drag them around if you want.</Text>
+      <Text style={styles.sub}>Toque nos seus favoritos. Arraste-os se quiser.</Text>
       <View
         style={{ flex: 1, marginHorizontal: -10, marginBottom: 12 }}
         onLayout={(e: LayoutChangeEvent) => {
@@ -250,7 +250,7 @@ export function GenresStep({ picked, setPicked, onNext, scale }: { picked: strin
       </View>
       <PopButton
         kind="ink"
-        label={picked.length ? `Next · ${picked.length} picked` : 'Skip'}
+        label={picked.length ? `Avançar · ${picked.length} escolhidos` : 'Pular'}
         onPress={() => {
           appLog('ui', `welcome: picked ${picked.length} genres`);
           onNext();

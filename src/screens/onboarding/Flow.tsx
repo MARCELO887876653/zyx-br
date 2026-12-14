@@ -16,7 +16,7 @@ import { useTheme } from '../../theme/ThemeProvider';
 import { DISPLAY_FONT } from '../../theme/fonts';
 import { deviceCountry } from '../../theme/deviceRegion';
 import { useT, type Language, type StringKey } from '../../i18n';
-import { COUNTRIES, countryName, getCountry } from '../../data/country';
+import { COUNTRIES, countriesForLanguage, countryDisplayName, getCountry } from '../../data/country';
 import { AGE_GROUPS, OCCUPATIONS, saveAbout, type AgeGroup, type Occupation } from '../../data/about';
 import { EASE_OUT, Hard, Headline, OB } from './kit';
 import { useWelcomeScale, WelcomeFrame } from './Onboarding';
@@ -33,7 +33,7 @@ export function FlowTop({ at, count = FLOW_STEPS, onBack, onSkip }: { at: number
     <View style={styles.top}>
       <View style={{ width: 56 }}>
         {onBack && (
-          <Pressable onPress={onBack} hitSlop={8} accessibilityRole="button" accessibilityLabel="Back">
+          <Pressable onPress={onBack} hitSlop={8} accessibilityRole="button" accessibilityLabel="Voltar">
             {({ pressed }) => (
               <Hard radius={13} offset={3} pressed={pressed} outer={{ alignSelf: 'flex-start' }} style={{ width: 40, height: 40, borderRadius: 13, backgroundColor: OB.paper, alignItems: 'center', justifyContent: 'center' }}>
                 <Ionicons name="chevron-back" size={20} color={OB.ink} />
@@ -150,7 +150,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
             ZYX
           </Text>
         </Hard>
-        <Headline size={58 * scale} style={{ textAlign: 'center' }}>{'Your music,\nyour way'}</Headline>
+        <Headline size={58 * scale} style={{ textAlign: 'center' }}>{'Sua música,\ndo seu jeito'}</Headline>
       </Animated.View>
 
       {/* Alex and his bubble: clipped at the button's top edge, so he drops out of sight "into" the button */}
@@ -158,7 +158,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
         <Animated.View style={[{ alignItems: 'center' }, hopStyle]}>
           <Animated.View style={[{ marginBottom: 14 }, bubStyle]}>
             <Hard radius={16} offset={3} style={{ backgroundColor: OB.paper, borderRadius: 16, paddingHorizontal: 15, paddingVertical: 9 }}>
-              <Text style={{ color: OB.ink, fontSize: 15.5, fontWeight: '700' }}>Make it yours.</Text>
+              <Text style={{ color: OB.ink, fontSize: 15.5, fontWeight: '700' }}>Personalize do seu jeito.</Text>
             </Hard>
           </Animated.View>
           <View style={{ width: BALL, height: BALL }}>
@@ -177,8 +177,8 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
       </View>
 
       <Animated.View style={ctaStyle}>
-        <Pressable onPress={go} accessibilityRole="button" accessibilityLabel="Get started" style={({ pressed }) => [styles.cta, { transform: [{ scale: pressed && !going ? 0.97 : 1 }] }]}>
-          <Animated.Text style={[styles.ctaText, labelStyle]}>Get started</Animated.Text>
+        <Pressable onPress={go} accessibilityRole="button" accessibilityLabel="Começar" style={({ pressed }) => [styles.cta, { transform: [{ scale: pressed && !going ? 0.97 : 1 }] }]}>
+          <Animated.Text style={[styles.ctaText, labelStyle]}>Começar</Animated.Text>
         </Pressable>
       </Animated.View>
     </WelcomeFrame>
@@ -187,13 +187,7 @@ export function WelcomeStep({ onNext }: { onNext: () => void }) {
 
 // ---- Language (always in English: nothing is chosen yet) --------------------------------------------------------
 
-const deviceLanguage = (): Language => {
-  try {
-    return /^vi\b/i.test(Intl.DateTimeFormat().resolvedOptions().locale) ? 'vi' : 'en';
-  } catch {
-    return 'en';
-  }
-};
+const deviceLanguage = (): Language => 'pt-BR';
 
 export function LanguageStep({ onNext, first }: { onNext: () => void; first?: boolean }) {
   const { theme, setLanguage } = useTheme();
@@ -206,20 +200,21 @@ export function LanguageStep({ onNext, first }: { onNext: () => void; first?: bo
     if (theme.language !== lang) setLanguage(lang);
   }, [lang]); // eslint-disable-line react-hooks/exhaustive-deps
   const opts: { id: Language; title: string; sub: string }[] = [
-    { id: 'vi', title: 'Tiếng Việt', sub: 'Vietnamese' },
-    { id: 'en', title: 'English', sub: 'English' },
+    { id: 'pt-BR', title: 'Português (Brasil)', sub: 'Português brasileiro' },
+    { id: 'vi', title: 'Tiếng Việt', sub: 'Vietnamita' },
+    { id: 'en', title: 'English', sub: 'Inglês' },
   ];
   return (
     <WelcomeFrame>
       <Animated.View entering={reduced ? FadeIn.duration(150) : FadeInDown.duration(360).easing(EASE_OUT)} style={{ flex: 1 }}>
         <FlowTop at={0} />
-        <Headline size={50 * scale}>{'Pick your\nlanguage'}</Headline>
-        <Text style={styles.sub}>You can change it later in Settings.</Text>
+        <Headline size={50 * scale}>{'Escolha seu\nidioma'}</Headline>
+        <Text style={styles.sub}>Você pode alterar o idioma nas configurações.</Text>
         {opts.map((o, i) => (
-          <Opt key={o.id} i={i} title={o.title} sub={o.id === phone ? `${o.sub} · matches your phone` : o.sub} on={lang === o.id} onPress={() => setLang(o.id)} />
+          <Opt key={o.id} i={i} title={o.title} sub={o.id === phone ? `${o.sub} · recomendado` : o.sub} on={lang === o.id} onPress={() => setLang(o.id)} />
         ))}
       </Animated.View>
-      <Cta label="Continue" onPress={onNext} />
+      <Cta label="Continuar" onPress={onNext} />
     </WelcomeFrame>
   );
 }
@@ -240,7 +235,7 @@ export function AboutFlow({ onDone, base = 2, preview }: { onDone: () => void; b
   const [step, setStep] = useState<AboutStep>('country');
   const [back, setBack] = useState(false);
   const phone = useMemo(() => deviceCountry() ?? getCountry(), []);
-  const [country, setCountryCode] = useState(() => (COUNTRIES.some((c) => c.code === phone) ? phone : 'US'));
+  const [country, setCountryCode] = useState(() => (COUNTRIES.some((c) => c.code === phone) ? phone : 'BR'));
   const [age, setAge] = useState<AgeGroup | null>(null);
   const [job, setJob] = useState<Occupation | null>(null);
   const [q, setQ] = useState('');
@@ -256,8 +251,9 @@ export function AboutFlow({ onDone, base = 2, preview }: { onDone: () => void; b
 
   const list = useMemo(() => {
     const k = fold(q.trim());
-    return k ? COUNTRIES.filter((c) => fold(c.name).includes(k) || c.code.toLowerCase() === k) : COUNTRIES;
-  }, [q]);
+    const countries = countriesForLanguage(theme.language);
+    return k ? countries.filter((c) => fold(c.name).includes(k) || c.code.toLowerCase() === k) : countries;
+  }, [q, theme.language]);
 
   const enter = reduced ? FadeIn.duration(150) : (back ? FadeInLeft : FadeInRight).duration(300).easing(EASE_OUT);
   const exit = reduced ? undefined : FadeOut.duration(140);
@@ -273,12 +269,12 @@ export function AboutFlow({ onDone, base = 2, preview }: { onDone: () => void; b
             <Ionicons name="search" size={18} color={OB.ink} />
             <TextInput value={q} onChangeText={setQ} placeholder={t('flow.country.search')} placeholderTextColor="rgba(17,17,17,0.45)" autoCorrect={false} autoCapitalize="none" style={styles.input} />
             {!!q && (
-              <Pressable onPress={() => setQ('')} hitSlop={10} accessibilityLabel="Clear">
+              <Pressable onPress={() => setQ('')} hitSlop={10} accessibilityLabel="Limpar">
                 <Ionicons name="close" size={18} color={OB.ink} />
               </Pressable>
             )}
           </View>
-          {!q && <Opt title={`${flag(country)}  ${countryName(country)}`} sub={country === phone ? t('flow.country.detected') : undefined} on onPress={() => {}} />}
+          {!q && <Opt title={`${flag(country)}  ${countryDisplayName(country, theme.language)}`} sub={country === phone ? t('flow.country.detected') : undefined} on onPress={() => {}} />}
           <View style={styles.sect}>
             <Text style={styles.sectText}>{t('flow.country.all')}</Text>
             <Text style={styles.sectText}>{list.length}</Text>

@@ -9,7 +9,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme/ThemeProvider';
 import { useT } from '../i18n';
 import { Tap } from './Tap';
-import { COUNTRIES, countryPicked, setCountry, useCountry } from '../data/country';
+import { countriesForLanguage, countryPicked, setCountry, useCountry } from '../data/country';
 
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
@@ -25,8 +25,9 @@ export function CountryPicker({ visible, onClose }: { visible: boolean; onClose:
   const line = dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
   const list = useMemo(() => {
     const k = fold(q.trim());
-    return k ? COUNTRIES.filter((c) => fold(c.name).includes(k) || c.code.toLowerCase() === k) : COUNTRIES;
-  }, [q]);
+    const countries = countriesForLanguage(theme.language);
+    return k ? countries.filter((c) => fold(c.name).includes(k) || c.code.toLowerCase() === k) : countries;
+  }, [q, theme.language]);
   if (!visible) return null;
   const choose = (code: string | null) => {
     setCountry(code);

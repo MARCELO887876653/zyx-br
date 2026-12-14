@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StyleProp, View, ViewStyle } from 'react-native';
 import { Image } from 'expo-image';
 import type { Track } from '../data/mock';
@@ -28,7 +28,7 @@ export function bigThumb(url: string, size: number) {
 
 // Tải trước ảnh (ví dụ ảnh các playlist của trang vừa tải xong) vào bộ nhớ đệm của expo-image
 export function prefetchThumbs(urls: (string | undefined)[], size: number) {
-  const list = urls.filter((u): u is string => !!u).map((u) => thumbCandidates(u, size)[0]);
+  const list = [...new Set(urls.filter((u): u is string => !!u).map((u) => thumbCandidates(u, size)[0]))];
   if (list.length) Image.prefetch(list, 'memory-disk').catch(() => {});
 }
 
@@ -36,9 +36,9 @@ export function prefetchThumbs(urls: (string | undefined)[], size: number) {
 // Dùng expo-image: lưu ảnh vào bộ nhớ + ổ đĩa (mở lại trang / mở lại app là hiện ngay, không tải lại),
 // giải mã ảnh ở luồng nền, và hiện mờ dần thay vì bật ra
 export function SmartImage({ url, size, style, blurRadius, fit = 'cover' }: { url: string; size: number; style?: any; blurRadius?: number; fit?: 'cover' | 'contain' }) {
-  const list = thumbCandidates(url, size);
-  const [state, setState] = useState({ url, i: 0 });
-  const i = state.url === url ? state.i : 0; // đổi bài thì bắt đầu lại từ link tốt nhất
+  const list = useMemo(() => thumbCandidates(url, size), [url, size]);
+  const [state, setState] = useState({ url, size, i: 0 });
+  const i = state.url === url && state.size === size ? state.i : 0; // đổi bài thì bắt đầu lại từ link tốt nhất
   return (
     <Image
       source={{ uri: list[Math.min(i, list.length - 1)] }}
@@ -48,7 +48,7 @@ export function SmartImage({ url, size, style, blurRadius, fit = 'cover' }: { ur
       recyclingKey={url}
       blurRadius={blurRadius}
       style={style}
-      onError={() => i < list.length - 1 && setState({ url, i: i + 1 })}
+      onError={() => i < list.length - 1 && setState({ url, size, i: i + 1 })}
     />
   );
 }

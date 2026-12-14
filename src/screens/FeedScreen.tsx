@@ -42,7 +42,7 @@ export function FeedScreen() {
         ListHeaderComponent={
           <>
           <View style={styles.head}>
-            <Tap kind="button" radius={BACK_R} onPress={goBack} hitSlop={10} style={[styles.back, { borderRadius: BACK_R, backgroundColor: surface }]}>
+            <Tap kind="button" radius={BACK_R} onPress={goBack} accessibilityRole="button" accessibilityLabel={t('common.back')} hitSlop={10} style={[styles.back, { borderRadius: BACK_R, backgroundColor: surface }]}>
               <Ionicons name="chevron-back" size={22} color={text} />
             </Tap>
             <Text style={{ color: text, fontSize: 28, fontWeight: '800' }}>{t('community.feed')}</Text>

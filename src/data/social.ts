@@ -157,13 +157,13 @@ export function sampleReposts(): Post[] {
 }
 
 // "5 phút", "3 giờ", "2 ngày", rồi tới ngày/tháng
-export function timeAgo(at: number, lang: 'vi' | 'en'): string {
+export function timeAgo(at: number, lang: 'vi' | 'en' | 'pt-BR'): string {
   const s = Math.max(0, (Date.now() - at) / 1000);
   const vi = lang === 'vi';
-  if (s < 60) return vi ? 'Vừa xong' : 'now';
-  if (s < 3600) return `${Math.floor(s / 60)}${vi ? ' phút' : 'm'}`;
-  if (s < 86400) return `${Math.floor(s / 3600)}${vi ? ' giờ' : 'h'}`;
-  if (s < 7 * 86400) return `${Math.floor(s / 86400)}${vi ? ' ngày' : 'd'}`;
+  if (s < 60) return lang === 'pt-BR' ? 'Agora' : vi ? 'Vừa xong' : 'now';
+  if (s < 3600) return `${Math.floor(s / 60)}${lang === 'pt-BR' ? ' min' : vi ? ' phút' : 'm'}`;
+  if (s < 86400) return `${Math.floor(s / 3600)}${lang === 'pt-BR' ? ' h' : vi ? ' giờ' : 'h'}`;
+  if (s < 7 * 86400) return `${Math.floor(s / 86400)}${lang === 'pt-BR' ? ' d' : vi ? ' ngày' : 'd'}`;
   const d = new Date(at);
   return `${d.getDate()}/${d.getMonth() + 1}`;
 }

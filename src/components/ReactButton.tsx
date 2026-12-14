@@ -75,7 +75,7 @@ function ReactMenu({ anchor, current, onPick, onClose }: { anchor: Anchor; curre
   return (
     <Modal visible transparent animationType="none" statusBarTranslucent onRequestClose={() => close()} supportedOrientations={['portrait', 'landscape', 'landscape-left', 'landscape-right']}>
       <View style={{ flex: 1 }}>
-        <Pressable style={StyleSheet.absoluteFill} onPress={() => close()} accessibilityLabel="close" />
+        <Pressable style={StyleSheet.absoluteFill} onPress={() => close()} accessibilityLabel="Fechar" />
         <Animated.View style={[{ position: 'absolute', left, top, width: W, height: H, transformOrigin: `${originX}px ${H}px` }, cardStyle]}>
           <PopCard radius={22} solid={0.7} innerStyle={{ padding: PAD, flexDirection: 'row', flexWrap: 'wrap' }}>
             {REACTIONS.map((r, i) => (

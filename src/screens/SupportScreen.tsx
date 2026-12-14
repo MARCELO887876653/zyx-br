@@ -169,7 +169,7 @@ export function SupportScreen() {
       <View style={{ alignItems: 'center', paddingTop: 18 }}>
         {/* only the QR code in a plain white frame; no account details written as text anywhere */}
         <View style={{ backgroundColor: '#FFFFFF', borderRadius: 22, padding: 8, borderCurve: 'continuous', borderWidth: pop ? popMode.line : 0, borderColor: popMode.ink }}>
-          <Image source={require('../../assets/support/vcb-qr-only.png')} style={{ width: 228, height: 228 }} accessibilityLabel="Vietcombank VietQR code" />
+          <Image source={require('../../assets/support/vcb-qr-only.png')} style={{ width: 228, height: 228 }} accessibilityLabel="Código QR Vietcombank" />
         </View>
         <Text style={{ color: textSecondary, fontSize: 13, lineHeight: 18, textAlign: 'center', marginTop: 12, paddingHorizontal: 12 }}>{t('support.vnHint')}</Text>
       </View>

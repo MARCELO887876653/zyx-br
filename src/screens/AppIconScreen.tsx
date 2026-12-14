@@ -58,7 +58,7 @@ export function AppIconScreen() {
         </Text>
         {icon.by ? (
           <Text numberOfLines={1} style={{ marginTop: 1, fontSize: 11.5, color: theme.colors.textSecondary }}>
-            by {icon.by}
+            por {icon.by}
           </Text>
         ) : null}
       </Tap>

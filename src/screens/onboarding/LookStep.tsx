@@ -6,7 +6,7 @@ import { Text } from '../../components/T';
 import Animated, { FadeIn } from 'react-native-reanimated';
 import { LinearGradient } from 'expo-linear-gradient';
 import { hapticTick } from '../../components/haptics';
-import { en } from '../../i18n/strings';
+import { ptBR } from '../../i18n/pt-BR';
 import { POP_THEME_NAMES, POP_THEME_ORDER, POP_THEMES, PopThemeId } from '../../theme/pop';
 import { PRESETS, ThemePresetId } from '../../theme/presets';
 import { BackButton, Dots, Hard, Headline, OB, PopButton } from './kit';
@@ -40,8 +40,8 @@ function Preview({ look }: { look: LookChoice }) {
     <Hard radius={24} offset={5} style={{ height: 210, overflow: 'hidden', backgroundColor: p.bg, borderRadius: 24 }}>
       {!pop && <LinearGradient colors={[p.accent + '55', 'transparent']} start={{ x: 0.1, y: 0 }} end={{ x: 0.6, y: 0.7 }} style={StyleSheet.absoluteFill} />}
       <Animated.View key={pop ? look.theme : look.preset} entering={FadeIn.duration(250)} style={{ flex: 1 }}>
-        <Text style={{ color: p.text, fontSize: 18, fontWeight: '900', margin: 14, marginBottom: 8 }}>Good evening</Text>
-        <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 14 }}>{['Daily Mix', 'On repeat', 'New for you'].map((l, k) => card(k, l))}</View>
+        <Text style={{ color: p.text, fontSize: 18, fontWeight: '900', margin: 14, marginBottom: 8 }}>Boa noite</Text>
+        <View style={{ flexDirection: 'row', gap: 10, paddingHorizontal: 14 }}>{['Mix diário', 'Em repetição', 'Novidades'].map((l, k) => card(k, l))}</View>
         <View style={{ position: 'absolute', left: 12, right: 12, bottom: 12, flexDirection: 'row', gap: 8 }}>
           <View style={[{ flex: 1, height: 42, borderRadius: 21, flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center' }, chrome]}>
             {[0, 1, 2, 3].map((k) => (
@@ -59,7 +59,7 @@ export function LookStep({ look, setLook, onBack, onNext, scale }: { look: LookC
   const pop = look.kind === 'pop';
   const list = pop
     ? POP_THEME_ORDER.map((id) => ({ id, bg: POP_THEMES[id].bg, acc: POP_THEMES[id].accent, name: POP_THEME_NAMES[id] }))
-    : DEFAULT_CHOICES.map((id) => ({ id, bg: PRESETS[id].bg, acc: PRESETS[id].accent, name: en[`preset.${id}` as keyof typeof en] ?? id }));
+    : DEFAULT_CHOICES.map((id) => ({ id, bg: PRESETS[id].bg, acc: PRESETS[id].accent, name: ptBR[`preset.${id}` as keyof typeof ptBR] ?? id }));
   const current = pop ? look.theme : look.preset;
   const name = list.find((x) => x.id === current)?.name ?? '';
   const seg = (kind: 'glass' | 'pop', label: string) => (
@@ -82,12 +82,12 @@ export function LookStep({ look, setLook, onBack, onNext, scale }: { look: LookC
     <View style={{ flex: 1 }}>
       <Dots at={2} />
       <Headline size={44 * scale} style={{ marginTop: 14 }}>
-        Pick your look
+        Escolha seu visual
       </Headline>
       {/* No border + clipping here: iOS left a white hairline where the dark half met the clipped rounded border.
           Instead the frame is a solid ink pill and each half is a white shape with its own rounded outer corners. */}
       <Hard outer={{ marginTop: 14 }} style={{ flexDirection: 'row', backgroundColor: OB.ink, borderWidth: 0, padding: 2.5 }}>
-        {seg('glass', 'Default')}
+        {seg('glass', 'Padrão')}
         {seg('pop', 'Pop')}
       </Hard>
       <View style={{ marginTop: 16 }}>
@@ -119,12 +119,12 @@ export function LookStep({ look, setLook, onBack, onNext, scale }: { look: LookC
         })}
       </View>
       <Text style={styles.name}>
-        {pop ? 'Pop' : 'Default'} · {name}
+        {pop ? 'Pop' : 'Padrão'} · {name}
       </Text>
-      <Text style={styles.note}>Dock: Apple Music style. You can change it later in Settings.</Text>
+      <Text style={styles.note}>Barra de navegação no estilo Apple Music. Altere nas configurações.</Text>
       <View style={{ flexDirection: 'row', gap: 10, marginTop: 'auto' }}>
         <BackButton onPress={onBack} />
-        <PopButton kind="ink" label="Next" onPress={onNext} style={{ flex: 1 }} />
+        <PopButton kind="ink" label="Avançar" onPress={onNext} style={{ flex: 1 }} />
       </View>
     </View>
   );
